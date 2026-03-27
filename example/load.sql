@@ -1,0 +1,52 @@
+INSERT INTO legislators
+SELECT
+  j.value ->> '$.id.bioguide',
+  j.value ->> '$.name.official_full',
+  j.value ->> '$.name.first',
+  j.value ->> '$.name.last',
+  j.value ->> '$.name.middle',
+  j.value ->> '$.name.suffix',
+  j.value ->> '$.name.nickname',
+  j.value ->> '$.bio.birthday',
+  j.value ->> '$.bio.gender',
+  j.value ->> '$.id.govtrack',
+  j.value ->> '$.id.thomas',
+  j.value ->> '$.id.lis',
+  j.value ->> '$.id.opensecrets',
+  j.value ->> '$.id.votesmart',
+  json_extract(j.value, '$.id.fec'),
+  j.value ->> '$.id.cspan',
+  j.value ->> '$.id.wikipedia',
+  j.value ->> '$.id.house_history',
+  j.value ->> '$.id.ballotpedia',
+  j.value ->> '$.id.maplight',
+  j.value ->> '$.id.icpsr',
+  j.value ->> '$.id.wikidata',
+  j.value ->> '$.id.google_entity_id',
+  j.value ->> '$.id.pictorial'
+FROM json_each(readfile('legislators-current.json')) AS j;
+
+INSERT INTO legislator_terms
+SELECT
+  j.value ->> '$.id.bioguide',
+  t.value ->> '$.type',
+  t.value ->> '$.start',
+  t.value ->> '$.end',
+  t.value ->> '$.state',
+  t.value ->> '$.district',
+  t.value ->> '$.class',
+  t.value ->> '$.party',
+  t.value ->> '$.caucus',
+  t.value ->> '$.how',
+  t.value ->> '$.url',
+  t.value ->> '$.address',
+  t.value ->> '$.phone',
+  t.value ->> '$.fax',
+  t.value ->> '$.contact_form',
+  t.value ->> '$.office',
+  t.value ->> '$.state_rank',
+  t.value ->> '$.rss_url',
+  t.value ->> '$.end-type',
+  json_extract(t.value, '$.party_affiliations')
+FROM json_each(readfile('legislators-current.json')) AS j,
+     json_each(j.value ->> '$.terms') AS t;

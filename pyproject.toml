@@ -1,0 +1,42 @@
+[project]
+name = "datasette-sql-comments-metadata"
+version = "0.0.1a1"
+description = "Experimental Datasette plugin for extracting table/column metadata from SQL comments in CREATE statements"
+readme = "README.md"
+authors = [{name = "Alex Garcia"}]
+license = "Apache-2.0"
+classifiers=[
+    "Framework :: Datasette"
+]
+requires-python = ">=3.10"
+dependencies = [
+    "datasette"
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio"
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+
+[project.urls]
+Homepage = "https://github.com/datasette/datasette-sql-comments-metadata"
+Changelog = "https://github.com/datasette/datasette-sql-comments-metadata/releases"
+Issues = "https://github.com/datasette/datasette-sql-comments-metadata/issues"
+CI = "https://github.com/datasette/datasette-sql-comments-metadata/actions"
+
+[project.entry-points.datasette]
+sql_comments_metadata = "datasette_sql_comments_metadata"
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.setuptools.package-data]
+datasette_sql_comments_metadata = ["static/*", "templates/*"]
+
